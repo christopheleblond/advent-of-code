@@ -3,12 +3,12 @@ mod part1;
 
 use std::fs;
 
-use crate::common::{Position, find_all_previous_positions, square_exists};
+use crate::common::{Position, find_all_previous_positions, format_positions, square_exists};
 
 fn main() {
     let map = fs::read_to_string("input.txt").unwrap();
 
-    let result = part1::run(map);
+    let result = run2(map);
 
     println!("Result: {}", result);
 }
@@ -28,12 +28,20 @@ fn run2(map: String) -> u64 {
 
                 let previous_trees = find_all_previous_positions(&current, &tree_positions);
 
+                println!("Previous trees: {}", format_positions(&previous_trees));
+
                 let valid_square_count = previous_trees
                     .iter()
                     .map(|bottom_left| {
                         common::calc_square_with_all_rotations(bottom_left, &current)
                     })
-                    .filter(|square| square_exists(square, &tree_positions))
+                    .filter(|opt_square| {
+                        if let Some(square) = opt_square {
+                            square_exists(square, &tree_positions)
+                        } else {
+                            false
+                        }
+                    })
                     .count();
 
                 count += valid_square_count as u64;
@@ -146,7 +154,7 @@ mod tests {
     }
 
     #[test]
-    fn run_test_196squares() {
+    fn run_test196squares() {
         assert_squares(
             "#######
 #######
