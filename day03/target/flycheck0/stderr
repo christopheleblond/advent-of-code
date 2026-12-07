@@ -1,4 +1,4 @@
     Checking day03 v0.1.0 (/home/tof/Code/advent-of-code/day03)
-error: could not compile `day03` (bin "day03") due to 1 previous error; 2 warnings emitted
+error: could not compile `day03` (bin "day03") due to 2 previous errors; 2 warnings emitted
 warning: build failed, waiting for other jobs to finish...
-error: could not compile `day03` (bin "day03" test) due to 1 previous error; 2 warnings emitted
+error: could not compile `day03` (bin "day03" test) due to 2 previous errors; 2 warnings emitted

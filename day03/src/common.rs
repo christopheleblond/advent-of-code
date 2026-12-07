@@ -23,11 +23,23 @@ pub fn find_all_previous_positions(start: &Position, positions: &Vec<Position>) 
         .collect()
 }
 
-pub fn calc_square_with_all_rotations(bottom_left: &Position, bottom_right: &Position) -> Square {
+pub fn calc_square_with_all_rotations(
+    bottom_left: &Position,
+    bottom_right: &Position,
+) -> Option<Square> {
     let dimensions = (
         bottom_right.0 - bottom_left.0,
         bottom_right.1 - bottom_left.1,
     );
+
+    /*
+        A.x = C.x + dim.y
+    A.y = C.y - dim.x
+
+    B.x = A.x + dim.x
+    B.y = A.y + dim.y
+
+         */
 }
 
 pub fn calc_square_from_bottom_right_position(origin: Position, dimension: u16) -> Option<Square> {
